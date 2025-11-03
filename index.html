@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vista Warehouse Lending</title>
-    <link rel="stylesheet" href="style.css">
+    <title data-lang-key="appTitle">Vista Warehouse Lending</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/footer.css"> <!-- ADD THIS LINE -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
@@ -12,43 +13,43 @@
     <div id="loginScreen" class="login-container">
         <div class="login-box">
             <div class="login-header">
-                <h1><i class="fas fa-warehouse"></i> Vista Warehouse Lending</h1>
-                <p>Warehouse Management System</p>
+                <h1 data-lang-key="appTitle"><i class="fas fa-warehouse"></i> Vista Warehouse Lending</h1>
+                <p data-lang-key="systemName">Warehouse Management System</p>
             </div>
             <form id="loginForm" class="auth-form">
                 <div class="form-group">
-                    <label for="username">Username</label>
+                    <label for="username" data-lang-key="usernameLabel">Username</label>
                     <input type="text" id="username" name="username" required>
                 </div>
                 <div class="form-group">
-                    <label for="password">Password</label>
+                    <label for="password" data-lang-key="passwordLabel">Password</label>
                     <input type="password" id="password" name="password" required>
                 </div>
-                <button type="submit" class="btn btn-primary">Login</button>
+                <button type="submit" class="btn btn-primary" data-lang-key="loginButton">Login</button>
                 <p class="auth-toggle-text" id="authToggleText">
-                    <span>Don't have an account?</span>
-                    <button type="button" id="showRegisterBtn" class="link-btn" onclick="toggleAuthForm()">Register</button>
+                    <span data-lang-key="noAccountText">Don't have an account?</span>
+                    <button type="button" id="showRegisterBtn" class="link-btn" onclick="toggleAuthForm()" data-lang-key="registerLink">Register</button>
                 </p>
                 <div id="loginError" class="error-message"></div>
             </form>
 
             <form id="registerForm" class="auth-form" style="display: none;">
                 <div class="form-group">
-                    <label for="regUsername">Username</label>
+                    <label for="regUsername" data-lang-key="usernameLabel">Username</label>
                     <input type="text" id="regUsername" name="regUsername" required>
                 </div>
                 <div class="form-group">
-                    <label for="regPassword">Password</label>
+                    <label for="regPassword" data-lang-key="passwordLabel">Password</label>
                     <input type="password" id="regPassword" name="regPassword" required>
                 </div>
                 <div class="form-group">
-                    <label for="regConfirmPassword">Confirm Password</label>
+                    <label for="regConfirmPassword" data-lang-key="confirmPasswordLabel">Confirm Password</label>
                     <input type="password" id="regConfirmPassword" name="regConfirmPassword" required>
                 </div>
-                <button type="submit" class="btn btn-primary">Register</button>
+                <button type="submit" class="btn btn-primary" data-lang-key="registerButton">Register</button>
                 <p class="auth-toggle-text">
-                    <span>Already have an account?</span>
-                    <button type="button" class="link-btn" onclick="toggleAuthForm()">Login here</button>
+                    <span data-lang-key="hasAccountText">Already have an account?</span>
+                    <button type="button" class="link-btn" onclick="toggleAuthForm()" data-lang-key="loginHereLink">Login here</button>
                 </p>
                 <div id="registerError" class="error-message"></div>
             </form>
@@ -59,27 +60,34 @@
     <div id="dashboard" class="dashboard-container" style="display: none;">
         <aside class="sidebar">
             <div class="sidebar-header">
-                <h3>Warehouse App</h3>
+                <h3 data-lang-key="warehouseAppTitle">Warehouse App</h3>
             </div>
             <nav class="sidebar-menu">
                 <ul>
-                    <li><a href="#" class="menu-item active" data-page="dashboard" onclick="showPage('dashboard')"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
-                    <li><a href="#" class="menu-item" data-page="inventory" onclick="showPage('inventory')"><i class="fas fa-boxes"></i> <span>Inventory</span></a></li>
-                    <li><a href="#" class="menu-item" data-page="orders" onclick="showPage('orders')"><i class="fas fa-shopping-cart"></i> <span>Orders</span></a></li>
-                    <li><a href="#" class="menu-item" data-page="returns" onclick="showPage('returns')"><i class="fas fa-undo"></i> <span>Returns</span></a></li>
+                    <li><a href="#" class="menu-item active" data-page="dashboard" onclick="showPage('dashboard')"><i class="fas fa-tachometer-alt"></i> <span data-lang-key="dashboardMenuItem">Dashboard</span></a></li>
+                    <li><a href="#" class="menu-item" data-page="inventory" onclick="showPage('inventory')"><i class="fas fa-boxes"></i> <span data-lang-key="inventoryMenuItem">Inventory</span></a></li>
+                    <li><a href="#" class="menu-item" data-page="orders" onclick="showPage('orders')"><i class="fas fa-shopping-cart"></i> <span data-lang-key="ordersMenuItem">Orders</span></a></li>
+                    <li><a href="#" class="menu-item" data-page="returns" onclick="showPage('returns')"><i class="fas fa-undo"></i> <span data-lang-key="returnsMenuItem">Returns</span></a></li>
                     <!-- Users menu item will be dynamically added for admin -->
-                    <li><a href="#" class="menu-item" data-page="qrscan" onclick="showPage('qrscan')"><i class="fas fa-qrcode"></i> <span>QR Scan</span></a></li>
+                    <li><a href="#" class="menu-item" data-page="qrscan" onclick="showPage('qrscan')"><i class="fas fa-qrcode"></i> <span data-lang-key="qrScanMenuItem">QR Scan</span></a></li>
                 </ul>
             </nav>
             <div class="sidebar-footer">
-                <button class="btn btn-secondary" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                <button class="btn btn-secondary" onclick="logout()" data-lang-key="logoutButton"><i class="fas fa-sign-out-alt"></i> <span data-lang-key="logoutText">Logout</span></button>
             </div>
         </aside>
 
         <main class="main-content">
             <header class="main-header">
-                <h2 id="pageTitle">Dashboard</h2>
+                <h2 id="pageTitle" data-lang-key="dashboardPageTitle">Dashboard</h2>
                 <div class="header-actions">
+                    <div class="language-selector-container">
+                        <select id="languageSelector">
+                            <option value="en">🇬🇧 English</option>
+                            <option value="es">🇪🇸 Spanish</option>
+                            <option value="nl">🇳🇱 Dutch</option>
+                        </select>
+                    </div>
                     <span id="currentUser"></span>
                     <button id="dashboardThemeToggle" class="btn btn-icon" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
                     <button class="btn btn-icon" onclick="refreshCurrentPage()"><i class="fas fa-sync"></i></button>
@@ -89,28 +97,28 @@
             <div class="page active" id="dashboardPage">
                 <div class="dashboard-grid">
                     <div class="card">
-                        <h3>Total Items</h3>
+                        <h3 data-lang-key="totalItemsCard">Total Items</h3>
                         <p id="totalItems">0</p>
                     </div>
                     <div class="card">
-                        <h3>Pending Orders</h3>
+                        <h3 data-lang-key="pendingOrdersCard">Pending Orders</h3>
                         <p id="pendingOrders">0</p>
                     </div>
                     <div class="card">
-                        <h3>Recent Returns</h3>
+                        <h3 data-lang-key="recentReturnsCard">Recent Returns</h3>
                         <p id="recentReturns">0</p>
                     </div>
                     <div class="card">
-                        <h3>Low Stock Items</h3>
+                        <h3 data-lang-key="lowStockItemsCard">Low Stock Items</h3>
                         <p id="lowStock">0</p>
                     </div>
                     <div class="card">
-                        <h3>Total Users</h3>
+                        <h3 data-lang-key="totalUsersCard">Total Users</h3>
                         <p id="totalUsers">0</p>
                     </div>
                 </div>
                 <div class="card recent-activity">
-                    <h3>Recent Activity</h3>
+                    <h3 data-lang-key="recentActivityCard">Recent Activity</h3>
                     <div id="recentActivityList">
                         <!-- Activity items will be loaded here -->
                     </div>
@@ -119,19 +127,19 @@
 
             <div class="page" id="inventoryPage">
                 <div class="page-header">
-                    <h2>Inventory</h2>
-                    <button class="btn btn-primary" onclick="showAddInventoryModal()">Add Item</button>
+                    <h2 data-lang-key="inventoryPageTitle">Inventory</h2>
+                    <button class="btn btn-primary" onclick="showAddInventoryModal()" data-lang-key="addItemButton">Add Item</button>
                 </div>
                 <div class="page-content">
                     <table id="inventoryTable" class="data-table">
                         <thead>
                             <tr>
-                                <th>Name</th>
-                                <th>Quantity</th>
-                                <th>Location</th>
-                                <th>Inspection Date</th>
-                                <th>Description</th>
-                                <th>Actions</th>
+                                <th data-lang-key="nameTableHeader">Name</th>
+                                <th data-lang-key="quantityTableHeader">Quantity</th>
+                                <th data-lang-key="locationTableHeader">Location</th>
+                                <th data-lang-key="inspectionDateTableHeader">Inspection Date</th>
+                                <th data-lang-key="descriptionTableHeader">Description</th>
+                                <th data-lang-key="actionsTableHeader">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -143,30 +151,30 @@
 
             <div class="page" id="ordersPage">
                 <div class="page-header">
-                    <h2>Orders</h2>
-                    <button class="btn btn-primary" onclick="showAddOrderModal()">Add Order</button>
+                    <h2 data-lang-key="ordersPageTitle">Orders</h2>
+                    <button class="btn btn-primary" onclick="showAddOrderModal()" data-lang-key="addOrderButton">Add Order</button>
                 </div>
                 <div class="page-content">
                     <div class="search-filter-container">
-                        <input type="text" id="orderSearch" placeholder="Search orders..." class="form-control">
+                        <input type="text" id="orderSearch" data-lang-key="orderSearchPlaceholder" placeholder="Search orders..." class="form-control">
                         <select id="orderStatusFilter" class="form-control">
-                            <option value="">All Statuses</option>
-                            <option value="pending">Pending</option>
-                            <option value="approved">Approved</option>
-                            <option value="rejected">Rejected</option>
-                            <option value="completed">Completed</option>
+                            <option value="" data-lang-key="allStatuses">All Statuses</option>
+                            <option value="pending" data-lang-key="pendingStatus">Pending</option>
+                            <option value="approved" data-lang-key="approvedStatus">Approved</option>
+                            <option value="rejected" data-lang-key="rejectedStatus">Rejected</option>
+                            <option value="completed" data-lang-key="completedStatus">Completed</option>
                         </select>
                     </div>
                     <table id="ordersTable" class="data-table">
                         <thead>
                             <tr>
-                                <th>Student Number</th>
-                                <th>Name</th>
-                                <th>Article</th>
-                                <th>Status</th>
-                                <th>Date</th>
-                                <th>Comments</th>
-                                <th>Actions</th>
+                                <th data-lang-key="studentNumberTableHeader">Student Number</th>
+                                <th data-lang-key="nameTableHeader">Name</th>
+                                <th data-lang-key="articleTableHeader">Article</th>
+                                <th data-lang-key="statusTableHeader">Status</th>
+                                <th data-lang-key="dateTableHeader">Date</th>
+                                <th data-lang-key="commentsTableHeader">Comments</th>
+                                <th data-lang-key="actionsTableHeader">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -178,29 +186,29 @@
 
             <div class="page" id="returnsPage">
                 <div class="page-header">
-                    <h2>Returns</h2>
-                    <button class="btn btn-primary" onclick="showAddReturnModal()">Add Return</button>
+                    <h2 data-lang-key="returnsPageTitle">Returns</h2>
+                    <button class="btn btn-primary" onclick="showAddReturnModal()" data-lang-key="addReturnButton">Add Return</button>
                 </div>
                 <div class="page-content">
                     <div class="search-filter-container">
-                        <input type="text" id="returnSearch" placeholder="Search returns..." class="form-control">
+                        <input type="text" id="returnSearch" data-lang-key="returnSearchPlaceholder" placeholder="Search returns..." class="form-control">
                         <select id="returnConditionFilter" class="form-control">
-                            <option value="">All Conditions</option>
-                            <option value="good">Good</option>
-                            <option value="damaged">Damaged</option>
-                            <option value="lost">Lost</option>
+                            <option value="" data-lang-key="allConditions">All Conditions</option>
+                            <option value="good" data-lang-key="goodCondition">Good</option>
+                            <option value="damaged" data-lang-key="damagedCondition">Damaged</option>
+                            <option value="lost" data-lang-key="lostCondition">Lost</option>
                         </select>
                     </div>
                     <table id="returnsTable" class="data-table">
                         <thead>
                             <tr>
-                                <th>Article</th>
-                                <th>Student Number</th>
-                                <th>Name</th>
-                                <th>Return Date</th>
-                                <th>Condition</th>
-                                <th>Comments</th>
-                                <th>Actions</th>
+                                <th data-lang-key="articleTableHeader">Article</th>
+                                <th data-lang-key="studentNumberTableHeader">Student Number</th>
+                                <th data-lang-key="nameTableHeader">Name</th>
+                                <th data-lang-key="returnDateTableHeader">Return Date</th>
+                                <th data-lang-key="conditionTableHeader">Condition</th>
+                                <th data-lang-key="commentsTableHeader">Comments</th>
+                                <th data-lang-key="actionsTableHeader">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -212,11 +220,11 @@
 
             <div class="page" id="qrscanPage">
                 <div class="page-header">
-                    <h2>QR Code Scanner</h2>
+                    <h2 data-lang-key="qrScanPageTitle">QR Code Scanner</h2>
                 </div>
                 <div class="page-content">
-                    <p>QR Scanner will be implemented here</p>
-                    <p>This feature will allow scanning QR codes for quick item lookup</p>
+                    <p data-lang-key="qrScannerText1">QR Scanner will be implemented here</p>
+                    <p data-lang-key="qrScannerText2">This feature will allow scanning QR codes for quick item lookup</p>
                 </div>
             </div>
 
@@ -229,75 +237,79 @@
     <div id="inventoryModal" class="modal">
         <div class="modal-content">
             <span class="close-button" onclick="closeModal('inventoryModal')">&times;</span>
-            <h3 id="inventoryModalTitle">Add Item</h3>
+            <h3 id="inventoryModalTitle" data-lang-key="addItemModalTitle">Add Item</h3>
             <form id="inventoryForm">
                 <input type="hidden" id="inventoryId">
                 <div class="form-group">
-                    <label for="inventoryName">Name</label>
+                    <label for="inventoryName" data-lang-key="nameTableHeader">Name</label>
                     <input type="text" id="inventoryName" required>
                 </div>
                 <div class="form-group">
-                    <label for="inventoryQuantity">Quantity</label>
+                    <label for="inventoryQuantity" data-lang-key="quantityTableHeader">Quantity</label>
                     <input type="number" id="inventoryQuantity" required>
                 </div>
                 <div class="form-group">
-                    <label for="inventoryLocation">Location</label>
+                    <label for="inventoryLocation" data-lang-key="locationTableHeader">Location</label>
                     <input type="text" id="inventoryLocation">
                 </div>
                 <div class="form-group">
-                    <label for="inventoryInspectionDate">Inspection Date</label>
+                    <label for="inventoryInspectionDate" data-lang-key="inspectionDateTableHeader">Inspection Date</label>
                     <input type="date" id="inventoryInspectionDate">
                 </div>
                 <div class="form-group">
-                    <label for="inventoryDescription">Description</label>
+                    <label for="inventoryDescription" data-lang-key="descriptionTableHeader">Description</label>
                     <textarea id="inventoryDescription"></textarea>
                 </div>
                 <div class="modal-actions">
-                    <button type="submit" class="btn btn-primary">Save</button>
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('inventoryModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" data-lang-key="saveButton">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('orderModal')" data-lang-key="cancelButton">Cancel</button>
                 </div>
             </form>
         </div>
     </div>
 
+       <!-- ... existing code ... -->
+
     <div id="orderModal" class="modal">
         <div class="modal-content">
             <span class="close-button" onclick="closeModal('orderModal')">&times;</span>
-            <h3 id="orderModalTitle">Add Order</h3>
+            <h3 id="orderModalTitle" data-lang-key="addOrderModalTitle">Add Order</h3>
             <form id="orderForm">
                 <input type="hidden" id="orderId">
                 <div class="form-group">
-                    <label for="orderStudentNumber">Student Number</label>
+                    <label for="orderStudentNumber" data-lang-key="studentNumberTableHeader">Student Number</label>
                     <input type="text" id="orderStudentNumber" required>
                 </div>
+                <!-- ADD THIS MISSING FIELD -->
                 <div class="form-group">
-                    <label for="orderName">Name</label>
+                    <label for="orderName" data-lang-key="nameTableHeader">Name</label>
                     <input type="text" id="orderName" required>
                 </div>
                 <div class="form-group">
-                    <label for="orderArticle">Article</label>
-                    <input type="text" id="orderArticle" required>
+                    <label for="orderArticle" data-lang-key="articleTableHeader">Article</label>
+                     <select id="orderArticle" required></select>
                 </div>
-                <div class="form-group">
-                    <label for="orderStatus">Status</label>
+                <div class="form-group" id="orderStatusGroup">
+                    <label for="orderStatus" data-lang-key="statusTableHeader">Status</label>
                     <select id="orderStatus" required>
-                        <option value="pending">Pending</option>
-                        <option value="approved">Approved</option>
-                        <option value="rejected">Rejected</option>
-                        <option value="completed">Completed</option>
+                        </div>
+                        <option value="pending" data-lang-key="pendingStatus">Pending</option>
+                        <option value="approved" data-lang-key="approvedStatus">Approved</option>
+                        <option value="rejected" data-lang-key="rejectedStatus">Rejected</option>
+                        <option value="completed" data-lang-key="completedStatus">Completed</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="orderDate">Date</label>
+                    <label for="orderDate" data-lang-key="dateTableHeader">Date</label>
                     <input type="date" id="orderDate" required>
                 </div>
                 <div class="form-group">
-                    <label for="orderComments">Comments</label>
+                    <label for="orderComments" data-lang-key="commentsTableHeader">Comments</label>
                     <textarea id="orderComments"></textarea>
                 </div>
                 <div class="modal-actions">
-                    <button type="submit" class="btn btn-primary">Save</button>
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('orderModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" data-lang-key="saveButton">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('orderModal')" data-lang-key="cancelButton">&lt;/button&gt;
                 </div>
             </form>
         </div>
@@ -306,44 +318,50 @@
     <div id="returnModal" class="modal">
         <div class="modal-content">
             <span class="close-button" onclick="closeModal('returnModal')">&times;</span>
-            <h3 id="returnModalTitle">Add Return</h3>
+            <h3 id="returnModalTitle" data-lang-key="addReturnModalTitle">Add Return</h3>
             <form id="returnForm">
                 <input type="hidden" id="returnId">
+               
                 <div class="form-group">
-                    <label for="returnArticle">Article</label>
-                    <input type="text" id="returnArticle" required>
+                     <label for="returnArticle" data-lang-key="articleTableHeader">Article</label>
+                     <select id="returnArticle" required></select>
                 </div>
+                <!-- ADD THIS MISSING FIELD -->
                 <div class="form-group">
-                    <label for="returnStudentNumber">Student Number</label>
+                    <label for="returnStudentNumber" data-lang-key="studentNumberTableHeader">Student Number</label>
                     <input type="text" id="returnStudentNumber" required>
                 </div>
+
                 <div class="form-group">
-                    <label for="returnName">Name</label>
+                    <label for="returnName" data-lang-key="nameTableHeader">Name</label>
                     <input type="text" id="returnName" required>
                 </div>
                 <div class="form-group">
-                    <label for="returnDate">Return Date</label>
+                    <label for="returnDate" data-lang-key="returnDateTableHeader">Return Date</label>
                     <input type="date" id="returnDate" required>
                 </div>
                 <div class="form-group">
-                    <label for="returnCondition">Condition</label>
+                    <label for="returnCondition" data-lang-key="conditionTableHeader">Condition</label>
                     <select id="returnCondition" required>
-                        <option value="good">Good</option>
-                        <option value="damaged">Damaged</option>
-                        <option value="lost">Lost</option>
+                        <option value="good" data-lang-key="goodCondition">Good</option>
+                        <option value="damaged" data-lang-key="damagedCondition">Damaged</option>
+                        <option value="lost" data-lang-key="lostCondition">Lost</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="returnComments">Comments</label>
+                    <label for="returnComments" data-lang-key="commentsTableHeader">Comments</label>
                     <textarea id="returnComments"></textarea>
                 </div>
                 <div class="modal-actions">
-                    <button type="submit" class="btn btn-primary">Save</button>
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('returnModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" data-lang-key="saveButton">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('returnModal')" data-lang-key="cancelButton">Cancel</button>
                 </div>
             </form>
         </div>
     </div>
+
+    <!-- ... rest of existing code ... -->
+
 
     <!-- Loading Spinner -->
     <div id="loadingSpinner" class="loading-spinner" style="display: none;">
@@ -353,6 +371,74 @@
     <!-- Toast Container -->
     <div id="toastContainer" class="toast-container"></div>
 
-    <script src="magazijn.js"></script>
+      <!-- ... existing HTML content, including modals ... -->
+
+    <!-- Configuration and core utilities first -->
+    <!-- ... existing HTML content, including modals ... -->
+
+    <!-- Configuration and core utilities first -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/language.js"></script>
+
+    <!-- Core App Modules (order matters for dependencies) -->
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/inventory.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="js/returns.js"></script>
+    <script src="js/users.js"></script>
+    <script src="js/forms.js"></script> <!-- Form handlers often depend on CRUD functions -->
+
+    <!-- Main application logic (initialization, event listeners) last -->
+    <script src="js/app.js"></script>
+
 </body>
 </html>
+
+</body>
+</html>
+
+    <!-- ... existing modals and script tags ... -->
+
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-section footer-contact">
+                <h4 data-lang-key="footerAppTitle">Vista College Warehouse</h4>
+                <p data-lang-key="footerDescription">Your efficient warehouse management system for Vista College.</p>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> <span data-lang-key="footerAddress">Postbus 200, 6130 AE Sittard</span></li>
+                    <li><i class="fas fa-phone"></i> <span data-lang-key="footerPhone">+31 88 010 3300</span></li>
+                    <li><i class="fas fa-envelope"></i> <span data-lang-key="footerEmail">info@vistacollege.nl</span></li>
+                </ul>
+            </div>
+            <div class="footer-section footer-links">
+                <h4 data-lang-key="footerQuickLinks">Quick Links</h4>
+                <ul>
+                    <li><a href="https://docs.highlightai.com" data-lang-key="footerLinkDocs">Docs</a></li>
+                    <li><a href="https://highlightai.com" data-lang-key="footerLinkWebsite">Website</a></li>
+                    <li><a href="https://discord.gg/hlai" data-lang-key="footerLinkDiscord">Support Discord</a></li>
+                    <li><a href="https://docs.highlightai.com/documentation/privacy" data-lang-key="footerLinkPrivacy">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section footer-social">
+                <h4 data-lang-key="footerFollowUs">Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/vistacollege/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/vistacollege/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/school/vistacollege/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.youtube.com/channel/UC-your-channel-id" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-lang-key="footerCopyright">&copy; 2025 Vista College Warehouse. All rights reserved.</p>
+            <!-- Optional additional links -->
+            <a href="#" data-lang-key="footerDisclaimer">Disclaimer</a> | <a href="#" data-lang-key="footerTerms">Terms of Service</a>
+        </div>
+    </footer>
+
+</body>
+</html>
+

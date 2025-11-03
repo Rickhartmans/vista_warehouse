@@ -1,4 +1,6 @@
 <?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 // Database configuration
 define('DB_HOST', 'localhost');
 define('DB_NAME', 'vista_warehouse'); // Your database name

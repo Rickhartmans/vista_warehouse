@@ -1,48 +1,48 @@
 :root {
-    --primary-color: #2563eb;
-    --primary-hover: #1d4ed8;
-    --secondary-color: #64748b;
-    --success-color: #10b981;
-    --warning-color: #f59e0b; /* Corrected original typo (f59eeb -> f59e0b for yellow) */
-    --danger-color: #ef4444;
-    --info-color: #3b82f6; /* Changed to a more common info blue */
+    --primary-color: #FF6600; /* A vibrant Vista College Orange */
+    --primary-hover: #CC5200; /* Darker orange for hover states */
+    --secondary-color: #6c757d; /* A neutral grey for secondary elements */
+    --success-color: #28a745; /* Standard green for success */
+    --warning-color: #ffc107; /* Standard yellow for warning */
+    --danger-color: #dc3545; /* Standard red for danger */
+    --info-color: #17a2b8; /* Standard blue for info */
 
-    --bg-primary: #ffffff;
-    --bg-secondary: #f8fafc;
-    --bg-tertiary: #f1f5f9;
+    --bg-primary: #ffffff; /* Pure white for main backgrounds */
+    --bg-secondary: #f8f9fa; /* Very light grey for secondary backgrounds */
+    --bg-tertiary: #e9ecef; /* Light grey for input fields, table headers etc. */
 
-    --text-primary: #1e293b;
-    --text-secondary: #64748b;
-    --text-muted: #94a3b8;
-    --border-color: #e2e8f0;
+    --text-primary: #212529; /* Dark grey/black for primary text */
+    --text-secondary: #6c757d; /* Medium grey for secondary text */
+    --text-muted: #adb5bd; /* Lighter grey for muted text */
+    --border-color: #dee2e6; /* Light grey for borders */
 
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --shadow-sm: 0 .125rem .25rem rgba(0,0,0,.075);
+    --shadow-md: 0 .5rem 1rem rgba(0,0,0,.15);
+    --shadow-lg: 0 1rem 3rem rgba(0,0,0,.175);
 
     --sidebar-width: 280px;
     --header-height: 70px;
     --border-radius: 8px;
 }
 
-/* Dark theme variables */
+/* Dark theme variables (kept distinct for contrast) */
 [data-theme="dark"] {
-    --primary-color: #60a5fa;
-    --primary-hover: #3b82f6;
+    --primary-color: #ff8c00; /* Brighter orange for dark mode primary */
+    --primary-hover: #e67e00;
     --secondary-color: #94a3b8;
     --success-color: #34d399;
     --warning-color: #fbbf24;
     --danger-color: #ef4444;
     --info-color: #60a5fa;
 
-    --bg-primary: #1e293b;
-    --bg-secondary: #334155;
-    --bg-tertiary: #475569;
+    --bg-primary: #212529; /* Dark background */
+    --bg-secondary: #343a40; /* Slightly lighter dark background */
+    --bg-tertiary: #495057; /* Even lighter dark background */
 
     --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-    --border-color: #475569;
+    --text-secondary: #ced4da;
+    --text-muted: #adb5bd;
+    --border-color: #495057;
 }
 
 /* General Styles */
@@ -148,7 +148,10 @@ body {
 .search-filter-container .form-control:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb), 0.2); /* Assuming primary-color-rgb is defined in JS or a calculated property */
+    /* For rgba, you might need to define an RGB version of primary-color in JS or a separate CSS variable */
+    /* Example: --primary-color-rgb: 255, 102, 0; */
+    /* box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb), 0.2); */
+    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.2); /* Using direct rgba for now */
 }
 
 .form-group textarea {
@@ -198,8 +201,8 @@ body {
 }
 
 .btn-danger:hover {
-    background-color: #dc2626; /* A slightly darker red */
-    border-color: #dc2626;
+    background-color: #c82333; /* Slightly darker red */
+    border-color: #bd2130;
 }
 
 .btn-outline {
@@ -250,7 +253,7 @@ body {
     font-size: 0.875rem;
     margin-top: 0.5rem;
     text-align: left;
-    display: none; /* Hidden by default */
+    display: none;
 }
 
 .error-message.show {
@@ -271,7 +274,7 @@ body {
 /* Dashboard Layout */
 .dashboard-container {
     display: flex;
-    flex-grow: 1; /* Allows it to take full height */
+    flex-grow: 1;
 }
 
 .sidebar {
@@ -282,7 +285,7 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: 100vh; /* Ensures sidebar takes full height */
+    min-height: 100vh;
 }
 
 .sidebar-header h3 {
@@ -507,7 +510,7 @@ body {
 /* Status Badges */
 .status-badge {
     padding: 0.3em 0.7em;
-    border-radius: 9999px; /* Pill shape */
+    border-radius: 9999px;
     font-size: 0.75rem;
     font-weight: 600;
     display: inline-block;
@@ -517,7 +520,7 @@ body {
 .status-pending { background-color: var(--warning-color); }
 .status-approved { background-color: var(--success-color); }
 .status-rejected { background-color: var(--danger-color); }
-.status-completed { background-color: var(--primary-color); }
+.status-completed { background-color: var(--primary-color); } /* Use primary color for completed */
 
 /* Search and Filter */
 .search-filter-container {
@@ -532,15 +535,15 @@ body {
 
 /* Modals */
 .modal {
-    display: none; /* Hidden by default */
-    position: fixed; /* Stay in place */
-    z-index: 1000; /* Sit on top */
+    display: none;
+    position: fixed;
+    z-index: 1000;
     left: 0;
     top: 0;
-    width: 100%; /* Full width */
-    height: 100%; /* Full height */
-    overflow: auto; /* Enable scroll if needed */
-    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
     justify-content: center;
     align-items: center;
 }
@@ -676,4 +679,24 @@ body {
     .search-filter-container {
         flex-direction: column;
     }
+}
+
+.language-selector-container {
+    margin-right: 1rem;
+}
+
+.language-selector-container select {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.language-selector-container select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.2); /* Using direct rgba for now */
 }

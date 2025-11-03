@@ -1,4 +1,15 @@
 <?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+// ... existing functions like set_cors_headers, send_json_response, etc.
+
+// Add this new function
+function get_request_body() {
+    return json_decode(file_get_contents('php://input'), true);
+}
+
+// ... rest of your helpers.php content
+
 require_once 'config.php';
 
 // Set CORS headers
